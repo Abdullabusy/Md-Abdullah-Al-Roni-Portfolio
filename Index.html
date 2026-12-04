@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md Abdullah Al Roni | HR Professional & Restaurant Management Specialist</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#060F1D',
+              900: '#0B192C',
+              800: '#132844',
+              700: '#1E3E62',
+              600: '#2A5484',
+            },
+            silver: {
+              50: '#F8FAFC',
+              100: '#F1F5F9',
+              200: '#E2E8F0',
+              300: '#CBD5E1',
+              400: '#94A3B8',
+              500: '#64748B',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Hind Siliguri', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Executive Styling */
+    body {
+      background-color: #F8FAFC;
+      color: #0B192C;
+    }
+
+    .silver-gradient-text {
+      background: linear-gradient(135deg, #FFFFFF 0%, #CBD5E1 50%, #94A3B8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .silver-border {
+      border: 1px solid rgba(203, 213, 225, 0.35);
+    }
+
+    .glass-nav {
+      background: rgba(11, 25, 44, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .hero-pattern {
+      background-color: #0B192C;
+      background-image: 
+        radial-gradient(at 85% 15%, rgba(30, 62, 98, 0.65) 0px, transparent 50%),
+        radial-gradient(at 15% 85%, rgba(42, 84, 132, 0.35) 0px, transparent 50%);
+    }
+
+    /* Editable highlight in Edit Mode */
+    body.edit-mode-active [contenteditable="true"] {
+      outline: 2px dashed #38BDF8;
+      outline-offset: 4px;
+      border-radius: 6px;
+      background-color: rgba(56, 189, 248, 0.08);
+      padding: 2px 6px;
+      transition: all 0.2s ease;
+    }
+
+    body.edit-mode-active [contenteditable="true"]:focus {
+      outline: 2px solid #0284C7;
+      background-color: rgba(56, 189, 248, 0.14);
+    }
+
+    .edit-only {
+      display: none !important;
+    }
+
+    body.edit-mode-active .edit-only {
+      display: inline-flex !important;
+    }
+
+    body.edit-mode-active .edit-only-block {
+      display: block !important;
+    }
+
+    /* Print Styling for Resume / CV */
+    @media print {
+      nav, footer, #hero, #about, #projects, #certificates, #contact, .no-print {
+        display: none !important;
+      }
+      #resume {
+        padding: 0 !important;
+        background: white !important;
+      }
+      .shadow-lg, .shadow-xl, .shadow-sm {
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-navy-700 selection:text-white">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-navy-900 text-white border border-silver-300/30 px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3">
+      <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+      <span id="toast-message" class="text-sm font-medium">Changes saved!</span>
+    </div>
+  </div>
+
+  <!-- Admin Edit Mode Floating Bar -->
+  <div id="admin-toolbar" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-navy-900/95 backdrop-blur-md text-white border border-silver-300/40 px-4 py-3 rounded-2xl shadow-2xl flex flex-wrap items-center justify-center gap-3 max-w-[95vw]">
+    <div class="flex items-center gap-2 pr-2 border-r border-silver-400/20">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span class="text-xs font-semibold tracking-wide uppercase text-silver-200">Edit Mode Active</span>
+    </div>
+    <button onclick="saveAllChanges()" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-lg flex items-center gap-1.5 transition">
+      <i data-lucide="save" class="w-3.5 h-3.5"></i> Save Changes
+    </button>
+    <button onclick="exportPortfolioHTML()" class="px-3.5 py-1.5 bg-navy-700 hover:bg-navy-600 border border-silver-300/30 text-white text-xs font-semibold rounded-lg flex items-center gap-1.5 transition" title="Download standalone index.html with all your uploaded photos and edits for GitHub">
+      <i data-lucide="download" class="w-3.5 h-3.5"></i> Export for GitHub
+    </button>
+    <button onclick="resetToDefaults()" class="px-3 py-1.5 bg-rose-950/70 hover:bg-rose-900 text-rose-200 text-xs font-medium rounded-lg transition">
+      Reset
+    </button>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-silver-300/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3.5">
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-silver-200 to-silver-400 text-navy-900 font-display font-extrabold text-lg flex items-center justify-center shadow-md group-hover:scale-105 transition">
+            AR
+          </div>
+          <div>
+            <span class="block font-display font-bold text-white text-base sm:text-lg leading-tight tracking-tight">Md Abdullah Al Roni</span>
+            <span class="block text-[11px] text-silver-300 tracking-wider uppercase">HR & Hospitality Management</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-silver-200">
+          <a href="#hero" class="hover:text-white transition">Home</a>
+          <a href="#about" class="hover:text-white transition">About</a>
+          <a href="#resume" class="hover:text-white transition">Resume / CV</a>
+          <a href="#projects" class="hover:text-white transition">Projects</a>
+          <a href="#certificates" class="hover:text-white transition">Certificates</a>
+          <a href="#contact" class="hover:text-white transition">Contact</a>
+        </nav>
+
+        <!-- Action Controls -->
+        <div class="flex items-center gap-2.5">
+          <button id="toggle-edit-btn" onclick="toggleEditMode()" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-silver-300/30 bg-navy-800/80 text-silver-100 hover:bg-navy-700 hover:border-silver-200 transition flex items-center gap-1.5">
+            <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+            <span id="edit-btn-label">Customize</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl text-silver-200 hover:bg-navy-800 transition" aria-label="Menu">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-b border-silver-300/15 px-4 pt-2 pb-5 space-y-1">
+      <a href="#hero" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-silver-200 hover:bg-navy-800 hover:text-white">Home</a>
+      <a href="#about" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-silver-200 hover:bg-navy-800 hover:text-white">About Me</a>
+      <a href="#resume" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-silver-200 hover:bg-navy-800 hover:text-white">Resume / CV (জীবনবৃত্তান্ত)</a>
+      <a href="#projects" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-silver-200 hover:bg-navy-800 hover:text-white">Projects</a>
+      <a href="#certificates" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-silver-200 hover:bg-navy-800 hover:text-white">Certificates</a>
+      <a href="#contact" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-silver-200 hover:bg-navy-800 hover:text-white">Contact</a>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION -->
+  <section id="hero" class="hero-pattern pt-28 pb-20 lg:pt-36 lg:pb-28 text-white relative overflow-hidden">
+    <!-- Subtle Decorative Silver Rings -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full border border-silver-300/10 pointer-events-none"></div>
+    <div class="absolute top-1/2 -left-32 w-80 h-80 rounded-full border border-silver-300/10 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Text Column -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-800/90 border border-silver-300/25 text-silver-200 text-xs sm:text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-silver-200"></span>
+            <span data-editable="heroBadge">Human Resource Management & Hospitality Operations</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight">
+            Hi, I'm <br class="hidden sm:inline" />
+            <span class="silver-gradient-text" data-editable="heroName">Md Abdullah Al Roni</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl font-medium text-silver-200" data-editable="heroSubtitle">
+            HR Professional & Restaurant Management Specialist
+          </p>
+
+          <p class="text-silver-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed" data-editable="heroTagline">
+            Empowering high-performing hospitality teams through strategic Human Resource leadership, structured staff development, and seamless restaurant floor operations.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+            <a href="#projects" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-silver-100 to-silver-300 text-navy-950 font-semibold text-sm sm:text-base shadow-lg hover:shadow-xl hover:brightness-105 transition flex items-center gap-2">
+              <i data-lucide="folder-kanban" class="w-4 h-4"></i>
+              <span>View Projects</span>
+            </a>
+            <a href="#certificates" class="px-6 py-3.5 rounded-xl bg-navy-800/90 hover:bg-navy-700 text-white border border-silver-300/35 font-semibold text-sm sm:text-base transition flex items-center gap-2">
+              <i data-lucide="award" class="w-4 h-4 text-silver-200"></i>
+              <span>Certificates</span>
+            </a>
+            <a href="#resume" class="px-5 py-3.5 rounded-xl text-silver-200 hover:text-white font-medium text-sm sm:text-base transition flex items-center gap-1.5">
+              <span>Resume / CV</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Quick Key Highlights -->
+          <div class="pt-6 grid grid-cols-3 gap-4 border-t border-silver-300/15 max-w-lg mx-auto lg:mx-0">
+            <div>
+              <div class="font-display font-bold text-2xl sm:text-3xl text-white" data-editable="stat1Value">HR & Ops</div>
+              <div class="text-xs text-silver-300 mt-0.5" data-editable="stat1Label">Dual Expertise</div>
+            </div>
+            <div>
+              <div class="font-display font-bold text-2xl sm:text-3xl text-white" data-editable="stat2Value">100%</div>
+              <div class="text-xs text-silver-300 mt-0.5" data-editable="stat2Label">Team Compliance</div>
+            </div>
+            <div>
+              <div class="font-display font-bold text-2xl sm:text-3xl text-white" data-editable="stat3Value">Hospitality</div>
+              <div class="text-xs text-silver-300 mt-0.5" data-editable="stat3Label">Service Excellence</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Portrait Photo Frame -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative group max-w-sm w-full">
+            <!-- Decorative Silver Backdrop Card -->
+            <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-silver-400/30 via-navy-700/40 to-silver-100/40 blur-sm group-hover:blur-md transition"></div>
+            
+            <div class="relative rounded-3xl overflow-hidden bg-navy-800 border-2 border-silver-300/50 shadow-2xl aspect-[4/5]">
+              <img 
+                id="profile-photo-img" 
+                src="https://placehold.co/600x750/132844/E2E8F0?text=Md+Abdullah+Al+Roni" 
+                onerror="this.src='https://placehold.co/600x750/132844/E2E8F0?text=Md+Abdullah+Al+Roni'"
+                alt="Md Abdullah Al Roni" 
+                class="w-full h-full object-cover object-top"
+              />
+              
+              <!-- Overlay Badge -->
+              <div class="absolute bottom-4 inset-x-4 bg-navy-950/85 backdrop-blur-md border border-silver-300/25 rounded-2xl p-3.5 flex items-center justify-between">
+                <div>
+                  <p class="text-xs text-silver-300">Current Focus</p>
+                  <p class="text-sm font-semibold text-white" data-editable="photoCaption">HR & Restaurant Management</p>
+                </div>
+                <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-silver-200 hover:bg-white text-navy-950 text-xs font-bold transition flex items-center gap-1.5 shadow" title="Upload your edited portfolio photo">
+                  <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                  <span>Change Photo</span>
+                  <input type="file" accept="image/*" class="hidden" onchange="handleProfilePhotoUpload(event)" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT ME SECTION -->
+  <section id="about" class="py-20 bg-white border-b border-silver-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-14">
+        <span class="text-xs font-bold tracking-widest uppercase text-navy-700 bg-silver-100 px-3.5 py-1.5 rounded-full border border-silver-200">About Me</span>
+        <h2 class="mt-4 font-display font-bold text-3xl sm:text-4xl text-navy-900">Bridging People Strategy & Operational Excellence</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Biography Narrative -->
+        <div class="lg:col-span-7 bg-silver-50 rounded-3xl p-7 sm:p-9 border border-silver-200 shadow-sm space-y-5">
+          <div class="flex items-center gap-3 text-navy-900">
+            <div class="w-10 h-10 rounded-xl bg-navy-900 text-silver-100 flex items-center justify-center">
+              <i data-lucide="user-check" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl">Executive Profile</h3>
+          </div>
+
+          <p class="text-slate-700 leading-relaxed text-base" data-editable="aboutPara1">
+            I am <strong>Md Abdullah Al Roni</strong>, a dedicated Human Resources professional currently working in Restaurant Management. With a deep passion for organizational culture and hospitality excellence, I specialize in aligning workforce management with daily operational goals to ensure both employees and guests thrive.
+          </p>
+
+          <p class="text-slate-700 leading-relaxed text-base" data-editable="aboutPara2">
+            In the fast-paced restaurant and hospitality sector, people are the heart of every memorable guest experience. My work encompasses end-to-end talent acquisition, structured staff onboarding, shift scheduling, payroll & labor compliance, performance evaluation, and floor supervision—creating an environment where teams feel valued, motivated, and accountable.
+          </p>
+
+          <div class="pt-3 border-t border-silver-200">
+            <p class="text-sm text-navy-800 font-medium leading-relaxed" data-editable="aboutBangla">
+              আমি মোহাম্মদ আব্দুল্লাহ আল রনি—পেশায় একজন মানবসম্পদ (HR) কর্মকর্তা এবং বর্তমানে রেস্টুরেন্ট ম্যানেজমেন্ট ও হসপিটালিটি অপারেশনে কর্মরত আছি। দক্ষ টিম গঠন, কর্মীদের প্রশিক্ষণ, ওয়েলফেয়ার এবং মানসম্মত কাস্টমার সার্ভিস নিশ্চিত করাই আমার মূল লক্ষ্য।
+            </p>
+          </div>
+        </div>
+
+        <!-- Core Competency Pillars -->
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+          <div class="p-5 rounded-2xl bg-navy-900 text-white border border-navy-700 shadow-md flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-navy-800 border border-silver-300/20 flex items-center justify-center shrink-0 text-silver-200">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-base text-white" data-editable="pillar1Title">Talent Acquisition & Onboarding</h4>
+              <p class="text-xs sm:text-sm text-silver-300 mt-1" data-editable="pillar1Desc">Recruiting, interviewing, and training front-of-house and kitchen staff for peak hospitality standards.</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white border border-silver-200 shadow-sm flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-silver-100 flex items-center justify-center shrink-0">
+              <i data-lucide="utensils" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-base text-navy-900" data-editable="pillar2Title">Restaurant Floor & Service Management</h4>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1" data-editable="pillar2Desc">Overseeing shift rosters, hygiene compliance, guest satisfaction, and smooth cross-team coordination.</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white border border-silver-200 shadow-sm flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-silver-100 flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-base text-navy-900" data-editable="pillar3Title">HR Policies, Payroll & Employee Relations</h4>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1" data-editable="pillar3Desc">Attendance tracking, KPI assessments, conflict resolution, and maintaining strong staff retention.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. RESUME / CURRICULUM VITAE (JIBON BRITTANTO) SECTION -->
+  <section id="resume" class="py-20 bg-silver-50 border-b border-silver-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-navy-700 bg-white px-3.5 py-1.5 rounded-full border border-silver-200">Resume / জীবনবৃত্তান্ত</span>
+          <h2 class="mt-4 font-display font-bold text-3xl sm:text-4xl text-navy-900">Experience, Education & Skills</h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">Click "Customize" in the top bar anytime to edit, add, or update your CV entries.</p>
+        </div>
+        <div class="flex items-center gap-3 no-print">
+          <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold shadow-sm transition flex items-center gap-2">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Print / Save PDF CV</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Left Column: Work Experience -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-8 border border-silver-200 shadow-sm">
+          <div class="flex items-center justify-between mb-6 pb-4 border-b border-silver-200">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-navy-900 text-silver-100 flex items-center justify-center">
+                <i data-lucide="briefcase" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-xl text-navy-900">Work Experience</h3>
+            </div>
+            <button onclick="openExperienceModal()" class="edit-only px-3 py-1.5 rounded-lg bg-navy-900 text-white text-xs font-semibold hover:bg-navy-700 items-center gap-1">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Role
+            </button>
+          </div>
+
+          <div id="experience-list" class="space-y-6 relative before:absolute before:left-3.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-silver-200">
+            <!-- Rendered dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- Right Column: Education & Core Skills -->
+        <div class="lg:col-span-5 space-y-8">
+          <!-- Education Card -->
+          <div class="bg-white rounded-3xl p-7 sm:p-8 border border-silver-200 shadow-sm">
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-silver-200">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-navy-900 text-silver-100 flex items-center justify-center">
+                  <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-navy-900">Education</h3>
+              </div>
+              <button onclick="openEducationModal()" class="edit-only px-3 py-1.5 rounded-lg bg-navy-900 text-white text-xs font-semibold hover:bg-navy-700 items-center gap-1">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add
+              </button>
+            </div>
+
+            <div id="education-list" class="space-y-5">
+              <!-- Rendered dynamically via JS -->
+            </div>
+          </div>
+
+          <!-- Skills & Competencies Card -->
+          <div class="bg-navy-900 text-white rounded-3xl p-7 sm:p-8 border border-navy-700 shadow-lg">
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-navy-800 border border-silver-300/20 text-silver-200 flex items-center justify-center">
+                  <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl">Core Skills</h3>
+              </div>
+              <button onclick="openSkillModal()" class="edit-only px-3 py-1.5 rounded-lg bg-silver-200 text-navy-950 text-xs font-bold hover:bg-white items-center gap-1">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Skill
+              </button>
+            </div>
+
+            <div id="skills-list" class="flex flex-wrap gap-2.5">
+              <!-- Rendered dynamically via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PROJECTS SHOWCASE SECTION -->
+  <section id="projects" class="py-20 bg-white border-b border-silver-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-navy-700 bg-silver-100 px-3.5 py-1.5 rounded-full border border-silver-200">Portfolio Showcase</span>
+          <h2 class="mt-4 font-display font-bold text-3xl sm:text-4xl text-navy-900">HR & Restaurant Management Projects</h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">Explore key initiatives, operational workflows, and project highlights. Click any project photo to inspect in full screen.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Category Filter Buttons -->
+          <div class="inline-flex rounded-xl bg-silver-100 p-1 border border-silver-200">
+            <button onclick="filterProjects('all')" data-filter="all" class="project-filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-navy-900 text-white shadow-sm transition">All Projects</button>
+            <button onclick="filterProjects('HR')" data-filter="HR" class="project-filter-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-navy-900 transition">HR Systems</button>
+            <button onclick="filterProjects('Restaurant')" data-filter="Restaurant" class="project-filter-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-navy-900 transition">Restaurant Ops</button>
+          </div>
+
+          <!-- Upload New Project Photo Button -->
+          <button onclick="openProjectModal()" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold shadow transition flex items-center gap-2">
+            <i data-lucide="image-plus" class="w-4 h-4 text-silver-200"></i>
+            <span>Upload Project Photo</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CERTIFICATES & CREDENTIALS SECTION -->
+  <section id="certificates" class="py-20 bg-navy-900 text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-silver-200 bg-navy-800 px-3.5 py-1.5 rounded-full border border-silver-300/25">Verified Credentials</span>
+          <h2 class="mt-4 font-display font-bold text-3xl sm:text-4xl text-white">Certificates & Achievements</h2>
+          <p class="text-silver-300 mt-2 text-sm sm:text-base max-w-2xl">Visitors can click on any certificate below to view the full-resolution document. Use the upload button to add new certificates.</p>
+        </div>
+
+        <button onclick="openCertificateModal()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-silver-100 to-silver-300 hover:brightness-105 text-navy-950 font-bold text-sm shadow-lg transition flex items-center gap-2 self-start md:self-auto">
+          <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+          <span>Upload Certificate</span>
+        </button>
+      </div>
+
+      <!-- Certificates Grid -->
+      <div id="certificates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CONTACT & FOOTER SECTION -->
+  <footer id="contact" class="bg-navy-950 text-silver-300 pt-16 pb-10 border-t border-silver-300/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-12 border-b border-silver-300/15">
+        
+        <!-- Brand & Summary -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-silver-200 to-silver-400 text-navy-950 font-display font-extrabold text-lg flex items-center justify-center">
+              AR
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-white text-xl">Md Abdullah Al Roni</h3>
+              <p class="text-xs text-silver-400">HR Professional & Restaurant Management</p>
+            </div>
+          </div>
+          <p class="text-sm text-silver-400 leading-relaxed max-w-md" data-editable="footerBio">
+            Open to HR leadership opportunities, hospitality operations consulting, and professional networking. Feel free to connect via any of my social channels below.
+          </p>
+          <div class="pt-2 space-y-2 text-sm">
+            <div class="flex items-center gap-2.5 text-silver-200">
+              <i data-lucide="map-pin" class="w-4 h-4 text-silver-400"></i>
+              <span data-editable="contactLocation">Dhaka, Bangladesh</span>
+            </div>
+            <div class="flex items-center gap-2.5 text-silver-200">
+              <i data-lucide="mail" class="w-4 h-4 text-silver-400"></i>
+              <span data-editable="contactEmail">abdullah.roni.hr@example.com</span>
+            </div>
+            <div class="flex items-center gap-2.5 text-silver-200">
+              <i data-lucide="phone" class="w-4 h-4 text-silver-400"></i>
+              <span data-editable="contactPhone">+880 1700-000000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Connect & Social Media Links -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="flex items-center justify-between">
+            <h4 class="font-display font-bold text-white text-lg">Connect on Social Media</h4>
+            <button onclick="openSocialModal()" class="px-3.5 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 border border-silver-300/25 text-xs font-semibold text-silver-100 transition flex items-center gap-1.5">
+              <i data-lucide="link" class="w-3.5 h-3.5"></i>
+              <span>Edit Social Links</span>
+            </button>
+          </div>
+
+          <div id="social-links-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+            <!-- Rendered dynamically via JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-silver-400">
+        <p>&copy; <span id="current-year"></span> Md Abdullah Al Roni. All rights reserved.</p>
+        <p>Crafted with Dark Blue & Executive Silver Palette • Ready for GitHub Pages</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Full-Screen Image Lightbox Modal (For Certificates & Projects) -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-navy-950/90 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox(event)">
+    <div class="relative max-w-4xl w-full bg-navy-900 border border-silver-300/30 rounded-3xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-silver-300/15">
+        <div>
+          <span id="lightbox-badge" class="text-[11px] uppercase tracking-wider font-bold text-silver-300">Preview</span>
+          <h3 id="lightbox-title" class="font-display font-bold text-lg text-white">Document Title</h3>
+        </div>
+        <button onclick="closeLightbox()" class="p-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-silver-200 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="bg-navy-950 flex items-center justify-center max-h-[72vh] overflow-auto p-4">
+        <img id="lightbox-img" src="" alt="Preview" class="max-h-[68vh] w-auto rounded-xl object-contain shadow-lg" />
+      </div>
+      <div class="px-6 py-4 bg-navy-900 border-t border-silver-300/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <p id="lightbox-desc" class="text-sm text-silver-300"></p>
+        <span id="lightbox-meta" class="text-xs font-semibold text-silver-400 shrink-0"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload / Add Certificate Modal -->
+  <div id="certificate-modal" class="hidden fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-silver-200">
+      <div class="flex items-center justify-between pb-4 border-b border-silver-200">
+        <h3 class="font-display font-bold text-xl text-navy-900">Upload New Certificate</h3>
+        <button onclick="closeModal('certificate-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-navy-900">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="submitCertificateForm(event)" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Certificate Title *</label>
+          <input type="text" id="cert-title" required placeholder="e.g., Diploma in Human Resource Management" class="w-full px-3.5 py-2.5 rounded-xl border border-silver-300 text-sm focus:outline-none focus:border-navy-700" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Issuing Organization *</label>
+            <input type="text" id="cert-issuer" required placeholder="e.g., BIM / Coursera" class="w-full px-3.5 py-2.5 rounded-xl border border-silver-300 text-sm focus:outline-none focus:border-navy-700" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Year *</label>
+            <input type="text" id="cert-year" required placeholder="e.g., 2025" class="w-full px-3.5 py-2.5 rounded-xl border border-silver-300 text-sm focus:outline-none focus:border-navy-700" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Certificate Image File *</label>
+          <input type="file" id="cert-file" accept="image/*" required class="w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-navy-900 file:text-white hover:file:bg-navy-700 cursor-pointer" />
+          <p class="text-[11px] text-slate-500 mt-1">Select a JPG, PNG, or WebP photo of your certificate.</p>
+        </div>
+        <div class="pt-3 flex justify-end gap-2.5">
+          <button type="button" onclick="closeModal('certificate-modal')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-silver-100">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold shadow">Save Certificate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Upload / Add Project Modal -->
+  <div id="project-modal" class="hidden fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-silver-200">
+      <div class="flex items-center justify-between pb-4 border-b border-silver-200">
+        <h3 class="font-display font-bold text-xl text-navy-900">Add Project & Photo</h3>
+        <button onclick="closeModal('project-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-navy-900">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="submitProjectForm(event)" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Project Title *</label>
+          <input type="text" id="proj-title" required placeholder="e.g., Restaurant Staff Roster & KPI System" class="w-full px-3.5 py-2.5 rounded-xl border border-silver-300 text-sm focus:outline-none focus:border-navy-700" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Category *</label>
+          <select id="proj-category" class="w-full px-3.5 py-2.5 rounded-xl border border-silver-300 text-sm focus:outline-none focus:border-navy-700">
+            <option value="HR">HR Systems</option>
+            <option value="Restaurant">Restaurant Ops</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Project Description *</label>
+          <textarea id="proj-desc" rows="3" required placeholder="Briefly describe the impact and workflow..." class="w-full px-3.5 py-2.5 rounded-xl border border-silver-300 text-sm focus:outline-none focus:border-navy-700"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Project Photo *</label>
+          <input type="file" id="proj-file" accept="image/*" required class="w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-navy-900 file:text-white hover:file:bg-navy-700 cursor-pointer" />
+        </div>
+        <div class="pt-3 flex justify-end gap-2.5">
+          <button type="button" onclick="closeModal('project-modal')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-silver-100">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold shadow">Add Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Work Experience Modal -->
+  <div id="experience-modal" class="hidden fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-silver-200">
+      <div class="flex items-center justify-between pb-4 border-b border-silver-200">
+        <h3 class="font-display font-bold text-xl text-navy-900">Add Work Experience</h3>
+        <button onclick="closeModal('experience-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-navy-900">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="submitExperienceForm(event)" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Job Role / Title *</label>
+          <input type="text" id="exp-role" required placeholder="e.g., HR & Operations Executive" class="w-full px-3.5 py-2.5 rounded-xl border border-silver-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Company / Restaurant Name *</label>
+          <input type="text" id="exp-company" required placeholder="e.g., Signature Dine Hospitality" class="w-full px-3.5 py-2.5 rounded-xl border border-silver-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Duration *</label>
+          <input type="text" id="exp-period" required placeholder="e.g., 2024 - Present" class="w-full px-3.5 py-2.5 rounded-xl border border-silver-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Key Responsibilities *</label>
+          <textarea id="exp-desc" rows="3" required placeholder="Summarize your HR and restaurant leadership responsibilities..." class="w-full px-3.5 py-2.5 rounded-xl border border-silver-300 text-sm"></textarea>
+        </div>
+        <div class="pt-3 flex justify-end gap-2.5">
+          <button type="button" onclick="closeModal('experience-modal')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-silver-100">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold shadow">Add Experience</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Education Modal -->
+  <div id="education-modal" class="hidden fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-silver-200">
+      <div class="flex items-center justify-between pb-4 border-b border-silver-200">
+        <h3 class="font-display font-bold text-xl text-navy-900">Add Education</h3>
+        <button onclick="closeModal('education-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-navy-900">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="submitEducationForm(event)" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Degree / Qualification *</label>
+          <input type="text" id="edu-degree" required placeholder="e.g., MBA / BBA in Human Resource Management" class="w-full px-3.5 py-2.5 rounded-xl border border-silver-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Institution *</label>
+          <input type="text" id="edu-institution" required placeholder="e.g., National University, Bangladesh" class="w-full px-3.5 py-2.5 rounded-xl border border-silver-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Passing Year / Session *</label>
+          <input type="text" id="edu-year" required placeholder="e.g., 2023" class="w-full px-3.5 py-2.5 rounded-xl border border-silver-300 text-sm" />
+        </div>
+        <div class="pt-3 flex justify-end gap-2.5">
+          <button type="button" onclick="closeModal('education-modal')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-silver-100">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold shadow">Save Education</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Skill Modal -->
+  <div id="skill-modal" class="hidden fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-silver-200">
+      <div class="flex items-center justify-between pb-3 border-b border-silver-200">
+        <h3 class="font-display font-bold text-lg text-navy-900">Add Core Skill</h3>
+        <button onclick="closeModal('skill-modal')" class="p-1 rounded-lg text-slate-400 hover:text-navy-900">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="submitSkillForm(event)" class="mt-4 space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Skill Name *</label>
+          <input type="text" id="skill-name" required placeholder="e.g., Conflict Resolution" class="w-full px-3.5 py-2.5 rounded-xl border border-silver-300 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal('skill-modal')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-navy-900 text-white text-sm font-semibold">Add</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Social Media Links Modal -->
+  <div id="social-modal" class="hidden fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-silver-200">
+      <div class="flex items-center justify-between pb-4 border-b border-silver-200">
+        <h3 class="font-display font-bold text-xl text-navy-900">Update Social Media Links</h3>
+        <button onclick="closeModal('social-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-navy-900">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="social-form" onsubmit="submitSocialForm(event)" class="mt-5 space-y-3.5 max-h-[65vh] overflow-y-auto pr-1">
+        <!-- Populated dynamically via JS -->
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    const STORAGE_KEY = 'roni_hr_portfolio_v1';
+
+    // Default Initial Portfolio Data tailored for Md Abdullah Al Roni
+    const defaultData = {
+      profilePhoto: "https://placehold.co/600x750/132844/E2E8F0?text=Md+Abdullah+Al+Roni",
+      texts: {
+        heroBadge: "Human Resource Management & Hospitality Operations",
+        heroName: "Md Abdullah Al Roni",
+        heroSubtitle: "HR Professional & Restaurant Management Specialist",
+        heroTagline: "Empowering high-performing hospitality teams through strategic Human Resource leadership, structured staff development, and seamless restaurant floor operations.",
+        stat1Value: "HR & Ops",
+        stat1Label: "Dual Expertise",
+        stat2Value: "100%",
+        stat2Label: "Team Compliance",
+        stat3Value: "Hospitality",
+        stat3Label: "Service Excellence",
+        photoCaption: "HR & Restaurant Management",
+        aboutPara1: "I am Md Abdullah Al Roni, a dedicated Human Resources professional currently working in Restaurant Management. With a deep passion for organizational culture and hospitality excellence, I specialize in aligning workforce management with daily operational goals to ensure both employees and guests thrive.",
+        aboutPara2: "In the fast-paced restaurant and hospitality sector, people are the heart of every memorable guest experience. My work encompasses end-to-end talent acquisition, structured staff onboarding, shift scheduling, payroll & labor compliance, performance evaluation, and floor supervision—creating an environment where teams feel valued, motivated, and accountable.",
+        aboutBangla: "আমি মোহাম্মদ আব্দুল্লাহ আল রনি—পেশায় একজন মানবসম্পদ (HR) কর্মকর্তা এবং বর্তমানে রেস্টুরেন্ট ম্যানেজমেন্ট ও হসপিটালিটি অপারেশনে কর্মরত আছি। দক্ষ টিম গঠন, কর্মীদের প্রশিক্ষণ, ওয়েলফেয়ার এবং মানসম্মত কাস্টমার সার্ভিস নিশ্চিত করাই আমার মূল লক্ষ্য।",
+        pillar1Title: "Talent Acquisition & Onboarding",
+        pillar1Desc: "Recruiting, interviewing, and training front-of-house and kitchen staff for peak hospitality standards.",
+        pillar2Title: "Restaurant Floor & Service Management",
+        pillar2Desc: "Overseeing shift rosters, hygiene compliance, guest satisfaction, and smooth cross-team coordination.",
+        pillar3Title: "HR Policies, Payroll & Employee Relations",
+        pillar3Desc: "Attendance tracking, KPI assessments, conflict resolution, and maintaining strong staff retention.",
+        footerBio: "Open to HR leadership opportunities, hospitality operations consulting, and professional networking. Feel free to connect via any of my social channels below.",
+        contactLocation: "Dhaka, Bangladesh",
+        contactEmail: "abdullah.roni.hr@example.com",
+        contactPhone: "+880 1700-000000"
+      },
+      experiences: [
+        {
+          id: "exp-1",
+          role: "HR & Restaurant Operations Executive",
+          company: "Hospitality & Fine Dining Management",
+          period: "2024 - Present",
+          desc: "Leading recruitment, onboarding, shift roster planning, attendance & payroll coordination, and daily dining floor operations to uphold top-tier customer service standards."
+        },
+        {
+          id: "exp-2",
+          role: "Human Resources Officer",
+          company: "Service & Hospitality Group",
+          period: "2022 - 2024",
+          desc: "Managed employee records, KPI performance reviews, staff welfare programs, hygiene & safety training modules, and grievance resolution across multiple outlets."
+        }
+      ],
+      education: [
+        {
+          id: "edu-1",
+          degree: "BBA / MBA in Human Resource Management",
+          institution: "National University, Bangladesh",
+          year: "Graduated"
+        },
+        {
+          id: "edu-2",
+          degree: "Higher Secondary Certificate (HSC)",
+          institution: "Business Studies",
+          year: "Completed"
+        }
+      ],
+      skills: [
+        "Human Resource Management",
+        "Restaurant Floor Operations",
+        "Talent Acquisition & Onboarding",
+        "Shift & Roster Scheduling",
+        "Payroll & Attendance Compliance",
+        "Hospitality Customer Service",
+        "Staff Training & KPI Evaluation",
+        "Conflict Resolution",
+        "Food Safety & Hygiene SOP"
+      ],
+      projects: [
+        {
+          id: "proj-1",
+          title: "Restaurant Staff Onboarding & SOP Handbook",
+          category: "HR",
+          desc: "Designed a structured 14-day onboarding program and service Standard Operating Procedures (SOP) that reduced new-hire turnover and improved table turnaround speed.",
+          image: "https://placehold.co/800x520/0B192C/CBD5E1?text=HR+Onboarding+%26+SOP+Framework"
+        },
+        {
+          id: "proj-2",
+          title: "Peak-Hour Shift Roster & Payroll Automation",
+          category: "Restaurant",
+          desc: "Implemented an optimized shift scheduling and biometric attendance workflow to balance peak dining hours with overtime cost control.",
+          image: "https://placehold.co/800x520/1E3E62/E2E8F0?text=Shift+Roster+%26+Operations+Dashboard"
+        },
+        {
+          id: "proj-3",
+          title: "Guest Experience & Service Quality Audit",
+          category: "Restaurant",
+          desc: "Introduced weekly floor service audits and staff recognition KPIs, boosting customer satisfaction ratings and repeat guest visits.",
+          image: "https://placehold.co/800x520/132844/CBD5E1?text=Hospitality+Service+Quality+Program"
+        }
+      ],
+      certificates: [
+        {
+          id: "cert-1",
+          title: "Certified Human Resource Management Professional",
+          issuer: "HR & Management Institute",
+          year: "2024",
+          image: "https://placehold.co/900x640/0B192C/E2E8F0?text=Certificate+of+HR+Management+Excellence"
+        },
+        {
+          id: "cert-2",
+          title: "Hospitality & Restaurant Operations Leadership",
+          issuer: "Hospitality Training Academy",
+          year: "2023",
+          image: "https://placehold.co/900x640/1E3E62/E2E8F0?text=Hospitality+%26+Restaurant+Operations+Certificate"
+        }
+      ],
+      socials: [
+        { id: "linkedin", name: "LinkedIn", handle: "linkedin.com/in/abdullah-al-roni", url: "https://linkedin.com", icon: "linkedin" },
+        { id: "facebook", name: "Facebook", handle: "facebook.com/abdullah.roni", url: "https://facebook.com", icon: "facebook" },
+        { id: "whatsapp", name: "WhatsApp", handle: "+880 1700-000000", url: "https://wa.me/8801700000000", icon: "message-circle" },
+        { id: "instagram", name: "Instagram", handle: "@abdullah_roni_hr", url: "https://instagram.com", icon: "instagram" },
+        { id: "github", name: "GitHub", handle: "github.com/abdullah-roni", url: "https://github.com", icon: "github" },
+        { id: "email", name: "Direct Email", handle: "abdullah.roni.hr@example.com", url: "mailto:abdullah.roni.hr@example.com", icon: "mail" }
+      ]
+    };
+
+    let portfolioState = loadState();
+    let isEditMode = false;
+    let activeProjectFilter = 'all';
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return { ...defaultData, ...parsed, texts: { ...defaultData.texts, ...(parsed.texts || {}) } };
+        }
+      } catch (e) {
+        console.warn("Could not read localStorage:", e);
+      }
+      return JSON.parse(JSON.stringify(defaultData));
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioState));
+      } catch (e) {
+        showToast("Storage full! Consider exporting HTML for GitHub.");
+      }
+    }
+
+    // Initialize Page
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+      renderAll();
+      lucide.createIcons();
+    });
+
+    function renderAll() {
+      // Profile Photo
+      const profileImg = document.getElementById('profile-photo-img');
+      if (profileImg && portfolioState.profilePhoto) {
+        profileImg.src = portfolioState.profilePhoto;
+      }
+
+      // Editable Text Nodes
+      document.querySelectorAll('[data-editable]').forEach(el => {
+        const key = el.getAttribute('data-editable');
+        if (portfolioState.texts[key] !== undefined) {
+          el.textContent = portfolioState.texts[key];
+        }
+      });
+
+      renderExperiences();
+      renderEducation();
+      renderSkills();
+      renderProjects();
+      renderCertificates();
+      renderSocials();
+      lucide.createIcons();
+    }
+
+    // Render Experience Timeline
+    function renderExperiences() {
+      const container = document.getElementById('experience-list');
+      container.innerHTML = portfolioState.experiences.map(exp => `
+        <div class="relative pl-10 group">
+          <span class="absolute left-1.5 top-1.5 w-4 h-4 rounded-full bg-navy-900 border-4 border-silver-200"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-display font-bold text-lg text-navy-900">${escapeHTML(exp.role)}</h4>
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-silver-100 text-navy-800 text-xs font-semibold border border-silver-200">${escapeHTML(exp.period)}</span>
+              <button onclick="deleteExperience('${exp.id}')" class="edit-only p-1 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200" title="Remove">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+          <p class="text-sm font-semibold text-navy-700 mt-0.5">${escapeHTML(exp.company)}</p>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">${escapeHTML(exp.desc)}</p>
+        </div>
+      `).join('');
+    }
+
+    // Render Education
+    function renderEducation() {
+      const container = document.getElementById('education-list');
+      container.innerHTML = portfolioState.education.map(edu => `
+        <div class="p-4 rounded-2xl bg-silver-50 border border-silver-200 flex items-start justify-between gap-3">
+          <div>
+            <h4 class="font-display font-bold text-base text-navy-900">${escapeHTML(edu.degree)}</h4>
+            <p class="text-sm text-slate-600 mt-0.5">${escapeHTML(edu.institution)}</p>
+            <span class="inline-block mt-1.5 text-xs font-semibold text-navy-700 bg-white px-2.5 py-0.5 rounded-md border border-silver-200">${escapeHTML(edu.year)}</span>
+          </div>
+          <button onclick="deleteEducation('${edu.id}')" class="edit-only p-1.5 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200 shrink-0" title="Remove">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // Render Skills
+    function renderSkills() {
+      const container = document.getElementById('skills-list');
+      container.innerHTML = portfolioState.skills.map((skill, idx) => `
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-navy-800 border border-silver-300/25 text-silver-100 text-xs sm:text-sm font-medium">
+          ${escapeHTML(skill)}
+          <button onclick="deleteSkill(${idx})" class="edit-only text-rose-300 hover:text-white ml-1" title="Remove skill">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </span>
+      `).join('');
+    }
+
+    // Render Projects
+    function renderProjects() {
+      const container = document.getElementById('projects-grid');
+      const filtered = activeProjectFilter === 'all' 
+        ? portfolioState.projects 
+        : portfolioState.projects.filter(p => p.category === activeProjectFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500">No projects found in this category yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(proj => `
+        <article class="group rounded-3xl bg-silver-50 border border-silver-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
+          <div class="relative aspect-[16/10] bg-navy-900 overflow-hidden cursor-pointer" onclick="openLightbox('Project Highlight', '${escapeAttr(proj.title)}', '${proj.image}', '${escapeAttr(proj.desc)}', '${escapeAttr(proj.category)}')">
+            <img src="${proj.image}" alt="${escapeAttr(proj.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-navy-950/35 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="px-4 py-2 rounded-xl bg-white/95 text-navy-950 text-xs font-bold shadow flex items-center gap-1.5">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> View Project Photo
+              </span>
+            </div>
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-navy-900/90 text-silver-100 border border-silver-300/30 text-[11px] font-semibold">
+              ${escapeHTML(proj.category)}
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-bold text-lg text-navy-900 group-hover:text-navy-700 transition">${escapeHTML(proj.title)}</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">${escapeHTML(proj.desc)}</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-silver-200 flex items-center justify-between">
+              <button onclick="openLightbox('Project Highlight', '${escapeAttr(proj.title)}', '${proj.image}', '${escapeAttr(proj.desc)}', '${escapeAttr(proj.category)}')" class="text-xs font-bold text-navy-800 hover:text-navy-600 flex items-center gap-1">
+                <span>Inspect Photo</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </button>
+              <button onclick="deleteProject('${proj.id}')" class="edit-only px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200 text-xs font-semibold items-center gap-1">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Render Certificates
+    function renderCertificates() {
+      const container = document.getElementById('certificates-grid');
+      if (portfolioState.certificates.length === 0) {
+        container.innerHTML = `<div class="col-span-full text-center py-12 text-silver-400">No certificates uploaded yet. Click "Upload Certificate" to add one.</div>`;
+        return;
+      }
+
+      container.innerHTML = portfolioState.certificates.map(cert => `
+        <div class="group rounded-3xl bg-navy-800/80 border border-silver-300/25 overflow-hidden shadow-lg hover:border-silver-200/60 transition flex flex-col">
+          <div class="relative aspect-[4/3] bg-navy-950 overflow-hidden cursor-pointer" onclick="openLightbox('Verified Certificate', '${escapeAttr(cert.title)}', '${cert.image}', 'Issued by ${escapeAttr(cert.issuer)}', 'Year: ${escapeAttr(cert.year)}')">
+            <img src="${cert.image}" alt="${escapeAttr(cert.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-navy-950/45 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="px-4 py-2 rounded-xl bg-silver-100 text-navy-950 text-xs font-bold shadow flex items-center gap-1.5">
+                <i data-lucide="eye" class="w-4 h-4"></i> View Certificate
+              </span>
+            </div>
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-navy-900/90 border border-silver-300/30 text-silver-200 text-xs font-bold">
+              ${escapeHTML(cert.year)}
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-white leading-snug">${escapeHTML(cert.title)}</h3>
+              <p class="text-xs sm:text-sm text-silver-300 mt-1 flex items-center gap-1.5">
+                <i data-lucide="award" class="w-4 h-4 text-silver-200 shrink-0"></i>
+                <span>${escapeHTML(cert.issuer)}</span>
+              </p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-silver-300/15 flex items-center justify-between">
+              <button onclick="openLightbox('Verified Certificate', '${escapeAttr(cert.title)}', '${cert.image}', 'Issued by ${escapeAttr(cert.issuer)}', 'Year: ${escapeAttr(cert.year)}')" class="text-xs font-semibold text-silver-200 hover:text-white flex items-center gap-1">
+                <span>Full View</span>
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+              </button>
+              <button onclick="deleteCertificate('${cert.id}')" class="edit-only px-2.5 py-1 rounded-lg bg-rose-950 text-rose-200 hover:bg-rose-900 text-xs font-semibold items-center gap-1">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Remove
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render Social Links
+    function renderSocials() {
+      const container = document.getElementById('social-links-grid');
+      container.innerHTML = portfolioState.socials.map(soc => `
+        <a href="${escapeAttr(soc.url)}" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-navy-900 hover:bg-navy-800 border border-silver-300/20 hover:border-silver-200/50 transition flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-navy-800 group-hover:bg-navy-700 border border-silver-300/20 flex items-center justify-center text-silver-200 shrink-0">
+            <i data-lucide="${escapeAttr(soc.icon)}" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="text-sm font-bold text-white truncate">${escapeHTML(soc.name)}</div>
+            <div class="text-xs text-silver-400 truncate">${escapeHTML(soc.handle)}</div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    // Toggle Live Edit / Customize Mode
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      document.body.classList.toggle('edit-mode-active', isEditMode);
+      
+      const toolbar = document.getElementById('admin-toolbar');
+      const btnLabel = document.getElementById('edit-btn-label');
+      const toggleBtn = document.getElementById('toggle-edit-btn');
+
+      document.querySelectorAll('[data-editable]').forEach(el => {
+        el.setAttribute('contenteditable', isEditMode ? 'true' : 'false');
+      });
+
+      if (isEditMode) {
+        toolbar.classList.remove('hidden');
+        btnLabel.textContent = 'Done Editing';
+        toggleBtn.classList.add('bg-emerald-600', 'border-emerald-400', 'text-white');
+        showToast("Edit Mode ON: Click any text to edit, or upload photos & certificates.");
+      } else {
+        saveAllChanges();
+        toolbar.classList.add('hidden');
+        btnLabel.textContent = 'Customize';
+        toggleBtn.classList.remove('bg-emerald-600', 'border-emerald-400', 'text-white');
+      }
+      lucide.createIcons();
+    }
+
+    function saveAllChanges() {
+      document.querySelectorAll('[data-editable]').forEach(el => {
+        const key = el.getAttribute('data-editable');
+        portfolioState.texts[key] = el.textContent.trim();
+      });
+      persistState();
+      showToast("All portfolio updates saved!");
+    }
+
+    // Profile Photo Upload Handler
+    function handleProfilePhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      compressImage(file, 800, 0.88, (dataUrl) => {
+        portfolioState.profilePhoto = dataUrl;
+        document.getElementById('profile-photo-img').src = dataUrl;
+        persistState();
+        showToast("Profile photo updated!");
+      });
+    }
+
+    // Filter Projects
+    function filterProjects(category) {
+      activeProjectFilter = category;
+      document.querySelectorAll('.project-filter-btn').forEach(btn => {
+        if (btn.getAttribute('data-filter') === category) {
+          btn.classList.add('bg-navy-900', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600');
+        } else {
+          btn.classList.remove('bg-navy-900', 'text-white', 'shadow-sm');
+          btn.classList.add('text-slate-600');
+        }
+      });
+      renderProjects();
+      lucide.createIcons();
+    }
+
+    // Modal Open / Close Helpers
+    function openCertificateModal() {
+      document.getElementById('certificate-modal').classList.remove('hidden');
+    }
+    function openProjectModal() {
+      document.getElementById('project-modal').classList.remove('hidden');
+    }
+    function openExperienceModal() {
+      document.getElementById('experience-modal').classList.remove('hidden');
+    }
+    function openEducationModal() {
+      document.getElementById('education-modal').classList.remove('hidden');
+    }
+    function openSkillModal() {
+      document.getElementById('skill-modal').classList.remove('hidden');
+    }
+    function openSocialModal() {
+      const form = document.getElementById('social-form');
+      form.innerHTML = portfolioState.socials.map((soc, i) => `
+        <div class="p-3.5 rounded-2xl bg-silver-50 border border-silver-200 space-y-2">
+          <div class="font-bold text-xs uppercase text-navy-900">${escapeHTML(soc.name)}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="text" id="soc-handle-${i}" value="${escapeAttr(soc.handle)}" placeholder="Display Handle" class="px-3 py-2 rounded-xl border border-silver-300 text-xs" />
+            <input type="text" id="soc-url-${i}" value="${escapeAttr(soc.url)}" placeholder="https://..." class="px-3 py-2 rounded-xl border border-silver-300 text-xs" />
+          </div>
+        </div>
+      `).join('') + `
+        <div class="pt-3 flex justify-end gap-2.5">
+          <button type="button" onclick="closeModal('social-modal')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-navy-900 text-white text-sm font-semibold">Save Links</button>
+        </div>
+      `;
+      document.getElementById('social-modal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // Form Submissions
+    function submitCertificateForm(e) {
+      e.preventDefault();
+      const title = document.getElementById('cert-title').value.trim();
+      const issuer = document.getElementById('cert-issuer').value.trim();
+      const year = document.getElementById('cert-year').value.trim();
+      const file = document.getElementById('cert-file').files[0];
+      if (!file) return;
+
+      compressImage(file, 1100, 0.85, (dataUrl) => {
+        portfolioState.certificates.unshift({
+          id: 'cert-' + Date.now(),
+          title,
+          issuer,
+          year,
+          image: dataUrl
+        });
+        persistState();
+        renderCertificates();
+        lucide.createIcons();
+        e.target.reset();
+        closeModal('certificate-modal');
+        showToast("Certificate uploaded successfully!");
+      });
+    }
+
+    function submitProjectForm(e) {
+      e.preventDefault();
+      const title = document.getElementById('proj-title').value.trim();
+      const category = document.getElementById('proj-category').value;
+      const desc = document.getElementById('proj-desc').value.trim();
+      const file = document.getElementById('proj-file').files[0];
+      if (!file) return;
+
+      compressImage(file, 1000, 0.85, (dataUrl) => {
+        portfolioState.projects.unshift({
+          id: 'proj-' + Date.now(),
+          title,
+          category,
+          desc,
+          image: dataUrl
+        });
+        persistState();
+        renderProjects();
+        lucide.createIcons();
+        e.target.reset();
+        closeModal('project-modal');
+        showToast("Project photo added to showcase!");
+      });
+    }
+
+    function submitExperienceForm(e) {
+      e.preventDefault();
+      portfolioState.experiences.unshift({
+        id: 'exp-' + Date.now(),
+        role: document.getElementById('exp-role').value.trim(),
+        company: document.getElementById('exp-company').value.trim(),
+        period: document.getElementById('exp-period').value.trim(),
+        desc: document.getElementById('exp-desc').value.trim()
+      });
+      persistState();
+      renderExperiences();
+      lucide.createIcons();
+      e.target.reset();
+      closeModal('experience-modal');
+      showToast("Work experience added!");
+    }
+
+    function submitEducationForm(e) {
+      e.preventDefault();
+      portfolioState.education.unshift({
+        id: 'edu-' + Date.now(),
+        degree: document.getElementById('edu-degree').value.trim(),
+        institution: document.getElementById('edu-institution').value.trim(),
+        year: document.getElementById('edu-year').value.trim()
+      });
+      persistState();
+      renderEducation();
+      lucide.createIcons();
+      e.target.reset();
+      closeModal('education-modal');
+      showToast("Education entry added!");
+    }
+
+    function submitSkillForm(e) {
+      e.preventDefault();
+      const skill = document.getElementById('skill-name').value.trim();
+      if (skill) {
+        portfolioState.skills.push(skill);
+        persistState();
+        renderSkills();
+        lucide.createIcons();
+        e.target.reset();
+        closeModal('skill-modal');
+        showToast("Skill added!");
+      }
+    }
+
+    function submitSocialForm(e) {
+      e.preventDefault();
+      portfolioState.socials.forEach((soc, i) => {
+        soc.handle = document.getElementById(`soc-handle-${i}`).value.trim();
+        soc.url = document.getElementById(`soc-url-${i}`).value.trim();
+      });
+      persistState();
+      renderSocials();
+      lucide.createIcons();
+      closeModal('social-modal');
+      showToast("Social media links updated!");
+    }
+
+    // Delete Handlers
+    function deleteExperience(id) {
+      portfolioState.experiences = portfolioState.experiences.filter(x => x.id !== id);
+      persistState();
+      renderExperiences();
+      lucide.createIcons();
+    }
+    function deleteEducation(id) {
+      portfolioState.education = portfolioState.education.filter(x => x.id !== id);
+      persistState();
+      renderEducation();
+      lucide.createIcons();
+    }
+    function deleteSkill(idx) {
+      portfolioState.skills.splice(idx, 1);
+      persistState();
+      renderSkills();
+      lucide.createIcons();
+    }
+    function deleteProject(id) {
+      portfolioState.projects = portfolioState.projects.filter(x => x.id !== id);
+      persistState();
+      renderProjects();
+      lucide.createIcons();
+    }
+    function deleteCertificate(id) {
+      portfolioState.certificates = portfolioState.certificates.filter(x => x.id !== id);
+      persistState();
+      renderCertificates();
+      lucide.createIcons();
+    }
+
+    // Lightbox Viewer
+    function openLightbox(badge, title, imgSrc, desc, meta) {
+      document.getElementById('lightbox-badge').textContent = badge;
+      document.getElementById('lightbox-title').textContent = title;
+      document.getElementById('lightbox-img').src = imgSrc;
+      document.getElementById('lightbox-desc').textContent = desc;
+      document.getElementById('lightbox-meta').textContent = meta;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeLightbox(e) {
+      if (!e || e.target.id === 'lightbox-modal') {
+        document.getElementById('lightbox-modal').classList.add('hidden');
+      }
+    }
+
+    // Export Standalone HTML File for GitHub Pages Deployment
+    function exportPortfolioHTML() {
+      saveAllChanges();
+      const docClone = document.documentElement.cloneNode(true);
+      docClone.querySelector('body').classList.remove('edit-mode-active');
+      docClone.querySelector('#admin-toolbar').classList.add('hidden');
+      docClone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+
+      // Bake the updated state directly into the exported file's defaultData
+      const scriptTags = docClone.querySelectorAll('script');
+      const mainScript = scriptTags[scriptTags.length - 1];
+      const serializedState = JSON.stringify(portfolioState, null, 2);
+      mainScript.textContent = mainScript.textContent.replace(
+        /const defaultData = \{[\s\S]*?\n    \};/,
+        `const defaultData = ${serializedState};`
+      );
+
+      const blob = new Blob(['<!DOCTYPE html>\n' + docClone.outerHTML], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Exported index.html with all edits! Ready to push to GitHub.");
+    }
+
+    function resetToDefaults() {
+      localStorage.removeItem(STORAGE_KEY);
+      portfolioState = JSON.parse(JSON.stringify(defaultData));
+      renderAll();
+      showToast("Portfolio reset to original template.");
+    }
+
+    // Client-side Image Compression so localStorage & GitHub HTML stay lightweight
+    function compressImage(file, maxWidth, quality, callback) {
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          let width = img.width;
+          let height = img.height;
+          if (width > maxWidth) {
+            height = Math.round((height * maxWidth) / width);
+            width = maxWidth;
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          callback(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Mobile Menu
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+    }
+
+    // Toast Helper
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    // XSS Escaping Helpers
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+    function escapeAttr(str) {
+      return String(str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
